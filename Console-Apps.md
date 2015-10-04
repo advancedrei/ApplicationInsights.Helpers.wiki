@@ -15,3 +15,16 @@ TelemetryConfiguration.Active.ContextInitializers.Add(new ConsoleContextInitiali
 ```
 ## TelemetryClientExtensions
 The `TelemetryClientExtensions` add a new function to the `TelemetryClient`, called `HandleAppDomainEvents()`. This function hooks into `AppDomain.UnhandledException` and `AppDomain.ProcessExit` to ensure exception are reported, and that the `TelemetryClient` is flushed properly before the app exits.
+
+If you're using an IoC container, your code to leverage this functionality would look like this:
+```
+builder.Register(context =>
+{
+    var telemetry = new TelemetryClient();
+    telemetry.HandleAppDomainEvents();
+    return telemetry;
+})
+.As<TelemetryClient>()
+.SingleInstance();
+```
+Otherwise, you can just call that function by itself on any new `TelemetryClien`t instances (but it's a lot easier to use as stated above).
