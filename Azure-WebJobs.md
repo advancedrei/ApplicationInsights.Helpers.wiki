@@ -30,7 +30,7 @@ new JobHost(jobsConfig).RunAndBlock();
 ```
 
 ## JobHostConfigExtensions
-The `TelemetryClientExtensions` add a new function to `JobHostConfiguration`, in a pattern similar how you call `UseXXX()` in ASP.NET Katana configuration. The function is called `UseApplicationInsights()`. This function sets the Tracing level for the Console output, optionally adds the `InsightsTraceWriter` with the same output level, adds the `ConsoleContectInitializer` from the `ApplicationInsights.Helpers.Console` package, and adds the `InstrumentationKey` to any future `TelemetryContext` instances.
+The `TelemetryClientExtensions` add a new function to `JobHostConfiguration`, in a pattern similar how you call `UseXXX()` in ASP.NET OWIN configuration. The function is called `UseApplicationInsights()`. This function sets the Tracing level for the Console output, optionally adds the `InsightsTraceWriter` with the same output level, adds the `ConsoleContectInitializer` from the `ApplicationInsights.Helpers.Console` package, and adds the `InstrumentationKey` to any future `TelemetryContext` instances.
 
 ## Complete Example
 This is the code that AdvancedREI uses in its WebJobs, which also use AutoFac IoC containers.
